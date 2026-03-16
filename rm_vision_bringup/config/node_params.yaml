@@ -43,7 +43,7 @@
 /video_reader_node:
   ros__parameters:
     camera_info_url: package://rm_vision_bringup/config/camera_info.yaml
-    video_path: "/docs/test4Armors.mp4"
+    video_path: "/docs/test_rune.mp4"
 /serial_driver:
   ros__parameters:
     timestamp_offset: -0.0025
@@ -58,13 +58,13 @@
     roll: 0.0
     pitch: 0.0
     yaw: 0.0
-    vision_mode: 1 # 0-outpost 6-guard 7-base 8-rune
+    vision_mode: 8 # 0-outpost 6-guard 7-base 8-rune
     color: 0 # 0:红色 1:蓝色
     has_rune: false
     
 /armor_detector_main:
   ros__parameters:
-    debug: true
+    debug: false
     detect_color: 0 #0:red;1:blue
 
     binary_thres: 60
@@ -79,7 +79,7 @@
     ai_nms_threshold: 0.45   # NMS阈值
 /armor_detector_wide:
   ros__parameters:
-    debug: true
+    debug: false
     subscribe_latest_image: true
     detect_color: 0 #0:red;1:blue
 
@@ -98,7 +98,7 @@
   ros__parameters:
     target_frame: odom_aim
     max_armor_distance: 10.0
-    debug: true
+    debug: false
 
     ekf:
       sigma2_q_xy: 2.0
@@ -149,18 +149,21 @@
 
 /rune_detector:
   ros__parameters:
-      detect_color: 0
-      debug: true
-      requests_limit: 5 
-      detect_r_tag: true # 是否使用传统方法识别R标
-      min_lightness: 80 # 二值化亮度阈值
-      max_iterations: 99 # 最大迭代次数
-      distance_threshold: 2.0 # 距离阈值(像素)
-      prob_threshold: 0.6 # 置信度阈值
+    detect_color: 0
+    debug: true
+    use_yolo11n: true
+    yolo_model_url: "package://rune_detector/model/best_decoded.onnx"
+    requests_limit: 5
+    detect_r_tag: true
+    min_lightness: 80
+    max_iterations: 99
+    distance_threshold: 2.0
+    prob_threshold: 0.6
+    yolo_device: CPU
       
 /rune_solver:
   ros__parameters:
-    debug: true
+    debug: false
     auto_type_determined: true 
     predict_time: 0.0
     compensator_type: resistance
